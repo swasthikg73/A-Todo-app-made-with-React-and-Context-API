@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { TodoContext, useTodo, TodoProvider } from "./contexts/index";
+import { TodoProvider } from "./contexts/index";
 import TodoForm from "./components/TodoForm";
 import TodoItem from "./components/todoItem";
 
@@ -8,6 +8,8 @@ function App() {
   const [todos, setTodos] = useState([]);
 
   const addTodo = (todo) => {
+    console.log(todo);
+
     setTodos((prev) => [{ id: Date.now(), ...todo }, ...prev]);
   };
 
