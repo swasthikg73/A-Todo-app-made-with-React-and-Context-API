@@ -4,10 +4,11 @@ import { useTodo } from "../contexts";
 const TodoItem = ({ todo }) => {
   const [isTodoEditable, setIsTodoEditable] = useState(false);
   const [todoMsg, setTodoMsg] = useState(todo.todo);
+  const [todoTitle, setTodoTitle] = useState(todo.title);
   const { updateTodo, deleteTodo, toggleComplete } = useTodo();
 
   const editTodo = () => {
-    updateTodo(todo.id, { ...todo, todo: todoMsg });
+    updateTodo(todo.id, { ...todo, title: todoTitle, todo: todoMsg });
     setIsTodoEditable(false);
   };
 
@@ -26,6 +27,17 @@ const TodoItem = ({ todo }) => {
         checked={todo.completed}
         onChange={toggleCompleted}
       />
+
+      <input
+        type="text"
+        className={`border outline-none w-full bg-transparent rounded-lg ${
+          isTodoEditable ? "border-black/10 px-2" : "border-transparent"
+        } ${todo.completed ? "line-through" : ""}`}
+        value={todoTitle}
+        onChange={(e) => setTodoTitle(e.target.value)}
+        readOnly={!isTodoEditable}
+      />
+
       <input
         type="text"
         className={`border outline-none w-full bg-transparent rounded-lg ${
